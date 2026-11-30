@@ -1,0 +1,42 @@
+{
+  "listen": "127.0.0.1:8080",
+  "redis_url": "",
+  "database_url": "",
+  "providers": {
+    "mock":      {"type": "openai",    "base_url": "http://127.0.0.1:9001/v1"},
+    "openai":    {"type": "openai",    "base_url": "https://api.openai.com/v1", "api_key_env": "OPENAI_API_KEY", "usage_in_stream": true},
+    "anthropic": {"type": "anthropic", "base_url": "https://api.anthropic.com", "api_key_env": "ANTHROPIC_API_KEY"},
+    "gemini":    {"type": "openai",    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "api_key_env": "GEMINI_API_KEY"},
+    "ollama":    {"type": "openai",    "base_url": "http://127.0.0.1:11434/v1"}
+  },
+  "routes": {
+    "demo": {
+      "strategy": "ordered",
+      "cache": {"exact": true, "semantic_threshold": 0, "ttl_seconds": 3600},
+      "targets": [{"provider": "mock", "model": "mock-1", "input_usd_per_mtok": 3, "output_usd_per_mtok": 15}]
+    },
+    "smart": {
+      "strategy": "ordered",
+      "targets": [
+        {"provider": "anthropic", "model": "claude-sonnet-5-5", "input_usd_per_mtok": 3, "output_usd_per_mtok": 15},
+        {"provider": "openai",    "model": "gpt-5.1",          "input_usd_per_mtok": 1.25, "output_usd_per_mtok": 10}
+      ]
+    },
+    "cheap": {
+      "strategy": "lowest_cost",
+      "targets": [
+        {"provider": "gemini", "model": "gemini-2.5-flash", "input_usd_per_mtok": 0.3, "output_usd_per_mtok": 2.5},
+        {"provider": "ollama", "model": "llama3.2",         "input_usd_per_mtok": 0,   "output_usd_per_mtok": 0}
+      ]
+    }
+  },
+  "tenants": [
+    {"name": "demo-app", "team": "demo", "keys_sha256": ["090d1548c9d65f413a1a2c828a0bee3a7ae02d2137caf51e6029e6c3cb1f1fa4"],
+     "requests_per_minute": 600, "tokens_per_minute": 200000,
+     "daily_budget_usd": 5, "soft_budget_usd": 4, "redact_pii": true}
+  ],
+  "global": {"requests_per_second": 2000},
+  "retry": {"max_attempts": 3, "backoff_min_ms": 20, "backoff_max_ms": 100},
+  "breaker": {"failure_threshold": 5, "cooldown_ms": 5000},
+  "timeouts": {"connect_ms": 2000, "first_byte_ms": 30000, "total_ms": 300000}
+}

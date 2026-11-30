@@ -1,0 +1,56 @@
+{
+  "blackhole": {
+    "breaker_open_after_ms": 2012.469583,
+    "error_rate_during_outage_pct": 0,
+    "errors_before": 0,
+    "errors_during_outage": 0,
+    "first_success_on_secondary_ms": 12.614083,
+    "max_ms_during": 2116.494,
+    "p50_ms_before": 21.22,
+    "p50_ms_during": 20.175,
+    "p99_ms_before": 23.787,
+    "p99_ms_during": 20.524,
+    "requests_before": 15040,
+    "requests_during_outage": 25064,
+    "retried_pct_during_outage": 0.25933609958506226
+  },
+  "breaker": {
+    "cooldown_ms": 5000,
+    "failure_threshold": 5
+  },
+  "concurrency": 64,
+  "down_503": {
+    "breaker_open_after_ms": 14.57375,
+    "error_rate_during_outage_pct": 0,
+    "errors_before": 0,
+    "errors_during_outage": 0,
+    "first_success_on_secondary_ms": 14.557666,
+    "max_ms_during": 119.574,
+    "p50_ms_before": 21.368,
+    "p50_ms_during": 20.297,
+    "p99_ms_before": 23.706,
+    "p99_ms_during": 22.166,
+    "requests_before": 14976,
+    "requests_during_outage": 31176,
+    "retried_pct_during_outage": 0.18283294842186298
+  },
+  "flaky_30pct": {
+    "breaker_open_after_ms": 65.65675,
+    "error_rate_during_outage_pct": 0,
+    "errors_before": 0,
+    "errors_during_outage": 0,
+    "first_success_on_secondary_ms": 10.185708,
+    "max_ms_during": 121.155,
+    "p50_ms_before": 21.324,
+    "p50_ms_during": 20.2,
+    "p99_ms_before": 23.424,
+    "p99_ms_during": 117.224,
+    "requests_before": 14976,
+    "requests_during_outage": 16872,
+    "retried_pct_during_outage": 29.937174016121386
+  },
+  "healthy_s": 5,
+  "mock_latency_ms": 20,
+  "outage_s": 10,
+  "total_timeout_ms": 2000
+}

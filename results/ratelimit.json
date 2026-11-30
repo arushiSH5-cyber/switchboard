@@ -1,0 +1,24 @@
+{
+  "duration_s": 30,
+  "per_replica_memory": {
+    "allowed": 44953,
+    "allowed_vs_max_pct": 4894.584376371649,
+    "elapsed_s": 30.003485,
+    "offered_rps": 74341.19736423952,
+    "other_errors": 0,
+    "rejected_429": 2185542,
+    "theoretical_max": 900.03485
+  },
+  "replicas": 50,
+  "rpm_limit": 600,
+  "shared_redis": {
+    "allowed": 900,
+    "allowed_vs_max_pct": -0.005043078994049133,
+    "elapsed_s": 30.004539,
+    "offered_rps": 24374.045540243093,
+    "other_errors": 0,
+    "rejected_429": 730432,
+    "theoretical_max": 900.04539
+  },
+  "workers_per_replica": 4
+}
