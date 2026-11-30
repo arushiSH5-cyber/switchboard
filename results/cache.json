@@ -1,0 +1,247 @@
+{
+  "dataset": "GLUE QQP (Quora Question Pairs) data/qqp/QQP/train.tsv",
+  "embedder": "hash-ngram-1024",
+  "pair_similarity": {
+    "dup_median": 0.5802735153564471,
+    "duplicates": 3717,
+    "non_duplicates": 6283,
+    "nondup_median": 0.3644672707743677
+  },
+  "pairs": 10000,
+  "pricing": "$3 / $15 per million input / output tokens (assumed), mock answers are 120 tokens",
+  "requests": 20000,
+  "runs": [
+    {
+      "errors": 0,
+      "exact_hits": 672,
+      "false_hit_examples": null,
+      "hit_rate_pct": 3.36,
+      "label": "exact only",
+      "misses": 19328,
+      "requests": 20000,
+      "saved_usd": 1.2388799999999986,
+      "semantic_false_hit_pct": 0,
+      "semantic_false_hits": 0,
+      "semantic_hits": 0,
+      "spend_cut_pct": 3.3511554166489312,
+      "spend_usd": 35.7298620000009,
+      "wall_s": 3.755860333,
+      "wrong_answer_pct_of_all_requests": 0
+    },
+    {
+      "errors": 0,
+      "exact_hits": 645,
+      "false_hit_examples": [
+        {
+          "asked": "Which are the best books to learn C?",
+          "served_answer_for": "Which are the best books to learn C++?",
+          "similarity": "1.0000"
+        },
+        {
+          "asked": "What is the biggest achievement of your life?",
+          "served_answer_for": "What is the biggest achievement in life?",
+          "similarity": "1.0000"
+        },
+        {
+          "asked": "What are indicators of a chemical change?",
+          "served_answer_for": "What are the indicators of a chemical change?",
+          "similarity": "1.0000"
+        },
+        {
+          "asked": "If A and B are two vectors, what is the angle between (A + B) and (A × B)?",
+          "served_answer_for": "If A and B are two vectors, what is the angle between (A*B) =(A.B)?",
+          "similarity": "1.0000"
+        },
+        {
+          "asked": "How do I make life more interesting?",
+          "served_answer_for": "How do you make your life more interesting?",
+          "similarity": "1.0000"
+        }
+      ],
+      "hit_rate_pct": 4.44,
+      "label": "exact + semantic @0.98",
+      "misses": 19112,
+      "requests": 20000,
+      "saved_usd": 1.6350839999999978,
+      "semantic_false_hit_pct": 20.16460905349794,
+      "semantic_false_hits": 49,
+      "semantic_hits": 243,
+      "spend_cut_pct": 4.422892135584667,
+      "spend_usd": 35.33357700000094,
+      "wall_s": 242.618458917,
+      "wrong_answer_pct_of_all_requests": 0.245
+    },
+    {
+      "errors": 0,
+      "exact_hits": 645,
+      "false_hit_examples": [
+        {
+          "asked": "Which are the best books to learn C?",
+          "served_answer_for": "Which are the best books to learn C++?",
+          "similarity": "1.0000"
+        },
+        {
+          "asked": "What is the biggest achievement of your life?",
+          "served_answer_for": "What is the biggest achievement in life?",
+          "similarity": "1.0000"
+        },
+        {
+          "asked": "What are indicators of a chemical change?",
+          "served_answer_for": "What are the indicators of a chemical change?",
+          "similarity": "1.0000"
+        },
+        {
+          "asked": "If A and B are two vectors, what is the angle between (A + B) and (A × B)?",
+          "served_answer_for": "If A and B are two vectors, what is the angle between (A*B) =(A.B)?",
+          "similarity": "1.0000"
+        },
+        {
+          "asked": "How do I make life more interesting?",
+          "served_answer_for": "How do you make your life more interesting?",
+          "similarity": "1.0000"
+        }
+      ],
+      "hit_rate_pct": 4.51,
+      "label": "exact + semantic @0.95",
+      "misses": 19098,
+      "requests": 20000,
+      "saved_usd": 1.661366999999998,
+      "semantic_false_hit_pct": 20.233463035019454,
+      "semantic_false_hits": 52,
+      "semantic_hits": 257,
+      "spend_cut_pct": 4.4939896766022915,
+      "spend_usd": 35.30727600000094,
+      "wall_s": 218.974231583,
+      "wrong_answer_pct_of_all_requests": 0.26
+    },
+    {
+      "errors": 0,
+      "exact_hits": 632,
+      "false_hit_examples": [
+        {
+          "asked": "Which are the best Drug or Alcohol Rehab, Detox and Recovery Program Centers in the Mono County California area?",
+          "served_answer_for": "Which are the best Drug or Alcohol Rehab, Detox and Recovery Program Centers in the Fresno County California area?",
+          "similarity": "0.9299"
+        },
+        {
+          "asked": "What are some tips on making it through the job interview process at Air Methods?",
+          "served_answer_for": "What are some tips on making it through the job interview process at Air Lease?",
+          "similarity": "0.9022"
+        },
+        {
+          "asked": "What are the rules and regulations when visiting an inmate at Valdosta prison and how does it compare to prisons in Florida?",
+          "served_answer_for": "What are the rules and regulations when visiting an inmate at Valdosta prison and how does it compare to prisons in Colorado?",
+          "similarity": "0.9237"
+        },
+        {
+          "asked": "How widely accepted are credit cards at small businesses and restaurants in Israel?",
+          "served_answer_for": "How widely accepted are credit cards at small businesses and restaurants in Malta?",
+          "similarity": "0.9014"
+        },
+        {
+          "asked": "Who are some lesser known important historical figures of Qatar and what should people know about them?",
+          "served_answer_for": "Who are some lesser known important historical figures of Chad and what should people know about them?",
+          "similarity": "0.9125"
+        }
+      ],
+      "hit_rate_pct": 5.7,
+      "label": "exact + semantic @0.9",
+      "misses": 18860,
+      "requests": 20000,
+      "saved_usd": 2.105738999999993,
+      "semantic_false_hit_pct": 40.55118110236221,
+      "semantic_false_hits": 206,
+      "semantic_hits": 508,
+      "spend_cut_pct": 5.695986047486391,
+      "spend_usd": 34.863084000000946,
+      "wall_s": 166.331020959,
+      "wrong_answer_pct_of_all_requests": 1.03
+    },
+    {
+      "errors": 0,
+      "exact_hits": 587,
+      "false_hit_examples": [
+        {
+          "asked": "Do employees at Pennsylvania REIT have a good work-life balance? Does this differ across positions and departments?",
+          "served_answer_for": "Do employees at Select Income REIT have a good work-life balance? Does this differ across positions and departments?",
+          "similarity": "0.8577"
+        },
+        {
+          "asked": "A polynomial leaves remainder [math]2[/math] when divided by [math]x-1[/math] and remainder [math]1[/math] when divided by [math]x-2[/math]. If the polynomial is divided by [math](x-1)(x-2)[/math], then what would be the remainder?",
+          "served_answer_for": "What is the remainder when [math]x^{1999}[/math] is divided by [math](x^2-1)[/math] ?",
+          "similarity": "0.8770"
+        },
+        {
+          "asked": "How do you get a job with a criminal record?",
+          "served_answer_for": "How do I get police job with criminal record?",
+          "similarity": "0.8759"
+        },
+        {
+          "asked": "Why is pewter so expensive, and how does its properties compare to those of aluminum?",
+          "served_answer_for": "Why is pewter so expensive, and how does its properties compare to those of gold?",
+          "similarity": "0.8947"
+        },
+        {
+          "asked": "What companies are similar to IDEO?",
+          "served_answer_for": "What companies are similar to IDEO in Paris?",
+          "similarity": "0.8703"
+        }
+      ],
+      "hit_rate_pct": 8.27,
+      "label": "exact + semantic @0.85",
+      "misses": 18346,
+      "requests": 20000,
+      "saved_usd": 3.056771999999987,
+      "semantic_false_hit_pct": 47.70384254920337,
+      "semantic_false_hits": 509,
+      "semantic_hits": 1067,
+      "spend_cut_pct": 8.268494386376924,
+      "spend_usd": 33.912135000001,
+      "wall_s": 159.347060125,
+      "wrong_answer_pct_of_all_requests": 2.545
+    },
+    {
+      "errors": 0,
+      "exact_hits": 548,
+      "false_hit_examples": [
+        {
+          "asked": "What would happen if ants disappeared from the Earth?",
+          "served_answer_for": "What would happen if water disappeared from the earth?",
+          "similarity": "0.8396"
+        },
+        {
+          "asked": "What is the happiest thing about you? What is the saddest thing about you?",
+          "served_answer_for": "What is the saddest thing about you, and why?",
+          "similarity": "0.8112"
+        },
+        {
+          "asked": "Do employees at Pennsylvania REIT have a good work-life balance? Does this differ across positions and departments?",
+          "served_answer_for": "Do employees at Select Income REIT have a good work-life balance? Does this differ across positions and departments?",
+          "similarity": "0.8577"
+        },
+        {
+          "asked": "A polynomial leaves remainder [math]2[/math] when divided by [math]x-1[/math] and remainder [math]1[/math] when divided by [math]x-2[/math]. If the polynomial is divided by [math](x-1)(x-2)[/math], then what would be the remainder?",
+          "served_answer_for": "What is the remainder when [math]x^{1999}[/math] is divided by [math](x^2-1)[/math] ?",
+          "similarity": "0.8770"
+        },
+        {
+          "asked": "How do you get a job with a criminal record?",
+          "served_answer_for": "How do I get police job with criminal record?",
+          "similarity": "0.8759"
+        }
+      ],
+      "hit_rate_pct": 10.825,
+      "label": "exact + semantic @0.8",
+      "misses": 17835,
+      "requests": 20000,
+      "saved_usd": 3.9989279999999816,
+      "semantic_false_hit_pct": 47.99010513296228,
+      "semantic_false_hits": 776,
+      "semantic_hits": 1617,
+      "spend_cut_pct": 10.816963218822327,
+      "spend_usd": 32.970117000001004,
+      "wall_s": 156.427343791,
+      "wrong_answer_pct_of_all_requests": 3.88
+    }
+  ]
+}

@@ -102,20 +102,15 @@ embedding model was used (no API key, no local model on the machine).
 | Cache | Hit rate | Semantic hits | **False hits among them** | Wrong answers, % of all requests | Spend cut |
 |---|---|---|---|---|---|
 | Exact only | **3.36%** (672) | 0 | 0 | 0% | 3.35% |
-| Exact + semantic at 0.98 | 4.44% | 243 | **49 (20.2%)** | 0.25% | 4.42% |
-| Semantic at 0.95, 0.90, 0.85, 0.80 | *pending: the run was still going when this was written (output lands in `results/cache.json`)* | | | | |
+| Exact + semantic at 0.98 | 4.44% | 243 | **49 (20.2%)** | 0.24% | 4.42% |
+| Exact + semantic at 0.95 | 4.51% | 257 | **52 (20.2%)** | 0.26% | 4.49% |
+| Exact + semantic at 0.90 | 5.70% | 508 | **206 (40.6%)** | 1.03% | 5.70% |
+| Exact + semantic at 0.85 | 8.27% | 1,067 | **509 (47.7%)** | 2.54% | 8.27% |
+| Exact + semantic at 0.80 | 10.82% | 1,617 | **776 (48.0%)** | 3.88% | 10.82% |
 
-**Smaller earlier run, 2,000 pairs = 4,000 requests** (same code, after fixing a bug in the
-ground-truth grouping):
-
-| Cache | Hit rate | Semantic hits | False hits |
-|---|---|---|---|
-| Exact only | 1.03% | 0 | 0 |
-| Semantic at 0.90 | 3.30% | 97 | **39 (40.2%)** |
-| Semantic at 0.80 | 7.43% | 266 | **128 (48.1%)** |
-
-Pair-level similarity on those 2,000 pairs: median 0.579 for true duplicates vs 0.357 for
-non-duplicates, so the embedder separates them on average but overlaps heavily at the top.
+Pair-level similarity on the same 10,000 pairs: median 0.580 for the 3,717 true duplicates vs
+0.364 for the 6,283 non-duplicates, so the embedder separates them on average but overlaps
+heavily at the top, which is where a cache threshold sits.
 
 **What the false hits look like** (real examples from the run): a question about drug rehab
 centers in *Mono County* was answered with the cached answer for *Fresno County* (similarity
@@ -125,7 +120,8 @@ identical to a word-overlap embedder.
 
 **Conclusion:** exact caching is safe and saved 3.4% on this workload (QQP has few verbatim
 repeats; a real chat log would differ). Semantic caching with a lexical embedder is **not safe**:
-even at 0.98 one in five semantic hits gave the wrong answer. That's why the example config
+even at 0.98 one in five semantic hits gave the wrong answer, and lowering the threshold
+buys hit rate only by serving wrong answers (at 0.80, 48% of semantic hits were wrong). That's why the example config
 ships with `semantic_threshold: 0` (off). Re-running with a real embedding model
 (`embedder` in the config) is the obvious next experiment.
 
